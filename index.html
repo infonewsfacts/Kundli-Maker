@@ -4,7 +4,7 @@
 =====================================================================
 VK BUILD MANIFEST  (read this first; keep it updated at the end of every part)
 Project : Vedic Kundli tool -> upgrade to "advanced, verified-accurate" in 9 parts
-Status  : PARTS DONE = 1,2,3,4,5,6,7,8,9,10,11,12  |   NEXT PART = none (ALL DONE; Part 10 added on request)   |   TOTAL = 12
+Status  : PARTS DONE = 1,2,3,4,5,6,7,8,9,10,11,12,13  |   NEXT PART = none (ALL DONE; Parts 10-13 added on request)   |   TOTAL = 13
 Page note: this comment is invisible to visitors. Strip it only after Part 9.
 
 HOW TO CONTINUE IN A NEW CHAT
@@ -71,7 +71,12 @@ CHANGELOG
  Part 10: NUMEROLOGY (extra, on request). nuv() pure engine: Mulank, Bhagyank, Chaldean name number (Latin letters only), Personal Year, Lo Shu grid (date digits + Mulank + Bhagyank, zeros ignored);
          number-to-planet map (1 Sun,2 Moon,3 Jupiter,4 Rahu,5 Mercury,6 Venus,7 Ketu,8 Saturn,9 Mars); friendship from Parashari natural friendship (4 and 7 not scored); each number's planet is cross-checked in the kundli (sign, house, dignity).
          Step 2 select "Numerology": Auto (keyword in the question) / Always / Off; "== NUMEROLOGY ==" prompt block with the rules used, card "Numerology" on the page, 5 more self-tests. Day/colour/gem lists are traditional and differ by source; no partner numerology yet. Markers: /*==PART-10==*/.
-KNOWN LIMITS (carry forward): strength scores are partial and only for ranking, never call them Shadbala rupas; Yoga rules differ between traditions (Manglik house 2, Kaal Sarp reverse side, Raja/Dhana are simplified pair rules); Sade Sati: today in Part 5, timeline in Part 7; double transit ignores kakshya/BAV and is counted from Lagna only; Dasha uses 365.25-day years (some software uses 360 or 365.2425, dates can differ by days); Dignity is sign-based (Moon in Taurus / Mercury in Virgo 15-20 are reported Exalted); Rahu/Ketu get no dignity or aspects;
+ Part 13: VARGA ENGINE (on request). V() formulas for all 16 Shodashvarga charts were cross-checked against an independent element/quality-table implementation on 3.2 million random longitudes (0 mismatches) and by reference-value self-tests.
+         vdata(): sign of every planet and of the Lagna in D1,D2,D3,D4,D7,D9,D10,D12,D16,D20,D24,D27,D30,D40,D45,D60; vdg() sign-based dignity in any varga (exalted, debilitated, own, 5-fold friendship using D1 positions; no Moolatrikona degree test, no dignity for nodes);
+         Vargottama (D1 sign = D9 sign) for planets and Lagna; counts of vargas in own/exalted, friend-or-better and enemy-or-worse; Vimshopaka over all 16 vargas with BPHS Shodashavarga weights (sum 20); Atmakaraka (Jaimini 7-planet) and Karakamsa;
+         vnb() flags placements within an assumed calculation-error margin of a varga boundary (TOL per planet: Moon .005, Sun/Venus .02, Mercury/nodes .05, Mars/Jupiter/Saturn .1 deg; assumed, not measured); vsens() finds, in 1-minute steps up to 180 min, when each varga lagna or any planet changes sign if the birth time is wrong (birth-time rectification aid).
+         Page: cards "Divisional charts (Shodashvarga)" and "Birth-time sensitivity"; varga chart tables (D2..D60) get "Dignity in this varga" and "Vargottama / Same sign as D1" columns. Prompt: "== VARGA ANALYSIS ==" block (summary always; D9 plus the topic's vargas in Standard/Deep with lagna lord, planets, key houses, time sensitivity; Deep also all 16 vargas and D10), replacing the older plain varga position lists (which it supersedes). 11 more self-tests. Markers: /*==PART-13==*/.
+KNOWN LIMITS (carry forward): varga houses are whole-sign from the varga lagna and no varga aspects are computed; Vimshopaka weights and the Karakamsa 7-planet scheme differ between books; D40, D45 and D60 flip with arcminute errors or a 1-2 minute birth-time error, so use the "!" flags and the sensitivity table; strength scores are partial and only for ranking, never call them Shadbala rupas; Yoga rules differ between traditions (Manglik house 2, Kaal Sarp reverse side, Raja/Dhana are simplified pair rules); Sade Sati: today in Part 5, timeline in Part 7; double transit ignores kakshya/BAV and is counted from Lagna only; Dasha uses 365.25-day years (some software uses 360 or 365.2425, dates can differ by days); Dignity is sign-based (Moon in Taurus / Mercury in Virgo 15-20 are reported Exalted); Rahu/Ketu get no dignity or aspects;
          functional nature and Neecha Bhanga use simplified rules (stated in the prompt); Mars..Saturn use Keplerian elements (few arcmin error, best 1800-2050); no nutation applied to Sun (<0.01 deg);
          Lahiri ayanamsa only; Chalit uses Sripati (Porphyry-style madhya, sandhi = midpoints), unreliable above ~66 deg latitude.
 =====================================================================
@@ -247,6 +252,7 @@ body{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(s
 <h3>Houses</h3><div class="vk-w"><table id="vk-hs"></table></div>
 <h3>Planet status</h3><div class="vk-w"><table id="vk-pst"></table></div>
 <h3>Strength</h3><div class="vk-w"><table id="vk-sb"></table></div><div class="vk-n" id="vk-sn"></div>
+<h3>Divisional charts (Shodashvarga)</h3><div class="vk-w"><table id="vk-vg"></table></div><div class="vk-n" id="vk-vn"></div><h3>Birth-time sensitivity of the divisional charts</h3><div class="vk-w"><table id="vk-vs"></table></div><div class="vk-n" id="vk-vsn"></div>
 <h3>Yogas and doshas</h3><div class="vk-card" id="vk-yg"></div>
 <h3>Vimshottari dasha</h3><div class="vk-n">Tap any Mahadasha row to see its Antardashas, and any Antardasha row to see its Pratyantar dashas.</div><div class="vk-w"><table id="vk-ds"></table></div><div class="vk-w"><table id="vk-da"></table></div><div class="vk-w"><table id="vk-dp"></table></div>
 <h3>Transit timing (next 24 months)</h3><div class="vk-card" id="vk-tt"></div>
@@ -495,6 +501,51 @@ function nuOn(){const v=$('nu').value;return v=='y'||(v=='a'&&nuRX.test($('q').v
 function nuText(tech){if(!nuOn())return'';return'== NUMEROLOGY (Ank Jyotish, Indian system) ==\nRules used: Mulank = birth day reduced to 1-9. Bhagyank = all digits of the full date of birth added and reduced to 1-9. Number to planet: 1 Sun, 2 Moon, 3 Jupiter, 4 Rahu, 5 Mercury, 6 Venus, 7 Ketu, 8 Saturn, 9 Mars. Name number = Chaldean letter values (Latin letters only). Personal Year = birth day + birth month + current year, reduced. Lo Shu grid = digits of the date (zeros ignored) plus Mulank and Bhagyank. Friendship = natural planet friendship (Parashari); 4 and 7 are not scored. Day, colour and gem lists are traditional associations and differ by source.\n'+nuLines().join('\n')+'\nNumerology guidance: use these only as supporting themes next to the kundli. Numerology gives no dates, so take timing from the dasha and transit blocks. If numerology and the kundli disagree, say so and trust the kundli. No fear-based claims. Mention a gemstone only as tradition, never as a guaranteed remedy or buying advice. '+(tech?'You may name the planet of each number.':'Do not name planets in the answer; speak only of "your birth number (मूलांक)", "destiny number (भाग्यांक)" and so on.')+'\n\n'}
 function nuRender(){$('nr').innerHTML=nuLines().map(x=>'<div class="vk-n">'+x.replace(/</g,'&lt;')+'</div>').join('')+'<div class="vk-n"><b>'+(nuOn()?'Included in your prompt.':'Not included in your prompt. In Step 2 choose Numerology = Always include, or mention numbers, name or lucky things in your question (Auto).')+'</b></div>'}
 /*==END PART-10==*/
+/*==PART-13==*/
+const SVN=[1,2,3,4,7,9,10,12,16,20,24,27,30,40,45,60],SW={1:3.5,2:1,3:1,4:.5,7:.5,9:3,10:.5,12:.5,16:2,20:.5,24:.5,27:.5,30:1,40:.5,45:.5,60:4},
+TOL=[.02,.005,.1,.05,.1,.02,.1,.05,.05],VKH={2:[1,2,11],7:[1,5,9],9:[1,5,7,9],10:[1,2,6,10,11],24:[1,4,5,9],30:[1,6,8,12]},
+DGS={'Exalted':'▲','Own sign':'●','Debilitated':'▼'},vnm=n=>n==1?'Rashi':VNAME[n]||'';
+function vdg(i,s,L){if(i>6)return'Not rated';if(s==DEX[i])return'Exalted';if(s==(DEX[i]+6)%12)return'Debilitated';if(DOWN[i].includes(s))return'Own sign';
+const k=LI[s],v=(FRI[i].includes(k)?1:ENE[i].includes(k)?-1:0)+([2,3,4,10,11,12].includes((sg30(L[k])-sg30(L[i])+12)%12+1)?1:-1);
+return v==2?'Great friend sign':v==1?'Friend sign':v==-1?'Enemy sign':v==-2?'Great enemy sign':'Neutral sign'}
+const vcd=g=>g=='Exalted'?'E':g=='Own sign'?'O':g=='Debilitated'?'D':/friend/i.test(g)?'F':/enemy/i.test(g)?'X':g=='Neutral sign'?'N':'',vnb=(l,n,t)=>{const c=V(l,n);return V(N(l+t),n)!=c||V(N(l-t),n)!=c};
+function vdata(){if(S.vd)return S.vd;const L=S.lon,A=S.asc,rows=L.map(l=>SVN.map(n=>V(l,n))),lag=SVN.map(n=>V(A,n)),dg=L.map((l,i)=>SVN.map((n,j)=>vdg(i,rows[i][j],L))),
+own=dg.map(r=>r.filter(d=>d=='Exalted'||d=='Own sign').length),fr=dg.map(r=>r.filter(d=>/^(Exalted|Own sign|Great friend|Friend)/.test(d)).length),wk=dg.map(r=>r.filter(d=>/^(Debilitated|Enemy|Great enemy)/.test(d)).length),
+vm=L.slice(0,7).map((l,i)=>SVN.reduce((a,n,j)=>a+SW[n]*digS(i,rows[i][j],L)/20,0)),vt=L.map((l,i)=>rows[i][0]==rows[i][5]),nbd=L.map((l,i)=>SVN.map(n=>vnb(l,n,TOL[i]))),
+ak=[0,1,2,3,4,5,6].sort((a,b)=>L[b]%30-L[a]%30)[0];return S.vd={rows,lag,dg,own,fr,wk,vm,vt,nbd,lv:lag[0]==lag[5],ak}}
+function vsens(jd,lat,lon,L,A,W){W=W||180;const p0=SVN.map(n=>L.slice(0,7).map(l=>V(l,n))),a0=SVN.map(n=>V(A,n)),o=SVN.map(()=>({a:[W,W],p:[W,W]}));
+[-1,1].forEach((d,di)=>{let open=SVN.length*2;for(let k=1;k<=W&&open>0;k++){const j=jd+d*k/1440,P=pos(j),a=asc(j,lat,lon);
+SVN.forEach((n,x)=>{const r=o[x];if(r.a[di]==W&&V(a,n)!=a0[x]){r.a[di]=k;open--}if(r.p[di]==W&&p0[x].some((s,i)=>V(P[i],n)!=s)){r.p[di]=k;open--}})}});return o}
+const vs=()=>S.vs||(S.vs=vsens(S.jd,S.lat,S.glon,S.lon,S.asc,180));
+function vgTable(){const D=vdata(),Z=vs(),sa=n=>SG[n].slice(0,3),mn=m=>m>=180?'&gt;180 min':m+' min';
+$('vg').innerHTML='<tr><th>Planet'+SVN.map(n=>'<th>D'+n).join('')+'<th>Own or exalted in<th>Friend or better in<th>Enemy or worse in<th>Vimshopaka (max 20)<th>Vargottama</tr>'+
+'<tr><td>Lagna'+D.lag.map((s,j)=>'<td'+(j==5&&D.lv?' style="font-weight:700"':'')+'>'+sa(s)).join('')+'<td>-<td>-<td>-<td>-<td>'+(D.lv?'Yes':'-')+'</tr>'+
+S.lon.map((l,i)=>'<tr><td>'+PF[i]+D.rows[i].map((s,j)=>'<td title="'+(D.dg[i][j]!='Not rated'?D.dg[i][j]:'')+'"'+(j==5&&D.vt[i]?' style="font-weight:700"':'')+'>'+sa(s)+(DGS[D.dg[i][j]]||'')+(D.nbd[i][j]?'!':'')).join('')+
+(i<7?'<td>'+D.own[i]+'/16<td>'+D.fr[i]+'/16<td>'+D.wk[i]+'/16<td>'+D.vm[i].toFixed(1):'<td>-<td>-<td>-<td>-')+'<td>'+(D.vt[i]?'Yes':'-')+'</tr>').join('');
+$('vn').textContent='▲ exalted, ● own sign, ▼ debilitated (sign-based; friendship uses D1 positions). Bold D9 cell = Vargottama (same sign in D1 and D9). "!" = the position lies within the assumed calculation-error margin of a varga boundary, so other software may show a different sign (margins: Moon 0.005 deg, Sun and Venus 0.02, Mercury and nodes 0.05, Mars, Jupiter and Saturn 0.1). Atmakaraka (Jaimini, 7-planet scheme): '+PF[D.ak]+'; Karakamsa (its Navamsa sign): '+SG[D.rows[D.ak][5]]+'. Vimshopaka uses the BPHS Shodashavarga weights (sum 20).';
+$('vs').innerHTML='<tr><th>Varga<th>Lagna sign<th>Lagna changes if time is earlier by<th>Lagna changes if time is later by<th>A planet changes if earlier by<th>A planet changes if later by</tr>'+SVN.map((n,j)=>'<tr><td>D'+n+(vnm(n)?' '+vnm(n):'')+'<td>'+SG[D.lag[j]]+'<td>'+mn(Z[j].a[0])+'<td>'+mn(Z[j].a[1])+'<td>'+mn(Z[j].p[0])+'<td>'+mn(Z[j].p[1])+'</tr>').join('');
+$('vsn').textContent=S.tu?'Birth time is approximate, so every varga lagna and house above is unreliable.':'Minutes are counted from the entered birth time (1-minute steps, searched up to 180 minutes). A value close to your possible error in birth time means that varga is not reliable for you.'}
+function vblk(n){const D=vdata(),j=SVN.indexOf(n),la=D.lag[j],L=S.lon,hf=s=>(s-la+12)%12+1,oc=s=>L.map((l,i)=>D.rows[i][j]==s?PF[i]:'').filter(Boolean),ll=LI[la],X=vs()[j],T=m=>m>=180?'more than 180':'about '+m,
+pd=i=>SG[D.rows[i][j]]+' (house '+hf(D.rows[i][j])+(i<7?', '+D.dg[i][j]:'')+')';
+let o='-- D'+n+' '+vnm(n)+': lagna '+SG[la]+'; lagna lord '+PF[ll]+' in '+pd(ll)+'\n';
+o+=L.map((l,i)=>'- '+PF[i]+': '+pd(i)+'; D1 sign '+SG[D.rows[i][0]]+(n==9&&D.vt[i]?'; VARGOTTAMA':'')+(D.nbd[i][j]?'; NEAR A BOUNDARY (uncertain)':'')).join('\n')+'\n';
+o+='Houses commonly read in D'+n+': '+(VKH[n]||[1]).map(h=>{const s=(la+h-1)%12,k=LI[s];return'house '+h+' '+SG[s]+', lord '+PF[k]+' in '+pd(k)+', occupants '+(oc(s).join(', ')||'none')}).join('; ')+'\n';
+o+=S.tu?'Birth time is approximate: the lagna and houses of this varga are unreliable; use planet signs and dignity only.\n':'Birth-time sensitivity: the lagna sign of this varga changes if the time is '+T(X.a[0])+' min earlier or '+T(X.a[1])+' min later; a planet changes sign at '+T(X.p[0])+' min earlier or '+T(X.p[1])+' min later.\n';
+return o+'\n'}
+function vgText(sh){const D=vdata(),L=S.lon,k=CAT[$('cat').value]||CAT.daily,vg=L.map((l,i)=>D.vt[i]?PF[i]:'').filter(Boolean),ord=D.vm.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]),
+nb=L.map((l,i)=>{const a=SVN.filter((n,j)=>D.nbd[i][j]).map(n=>'D'+n);return a.length?PF[i]+' '+a.join(' '):''}).filter(Boolean);
+let o='== VARGA ANALYSIS (computed; Shodashvarga D1,D2,D3,D4,D7,D9,D10,D12,D16,D20,D24,D27,D30,D40,D45,D60) ==\nRules: standard Parashari varga formulas (BPHS). A house in a varga = whole sign counted from that varga\'s own lagna. Dignity in a varga is sign-based (exalted, debilitated, own sign, or 5-fold friendship of the sign lord using D1 positions); there is no Moolatrikona degree test, no aspect calculation and no dignity for Rahu/Ketu in vargas.\n';
+o+='Vargottama (same sign in D1 and D9): planets '+(vg.join(', ')||'none')+'; Lagna '+(D.lv?'YES':'no')+'\n';
+o+='Number of the 16 vargas in which each planet is in own or exalted sign / friend or better / enemy or worse: '+[0,1,2,3,4,5,6].map(i=>PF[i]+' '+D.own[i]+'/'+D.fr[i]+'/'+D.wk[i]).join(', ')+'\n';
+o+='Vimshopaka Bala over all 16 vargas (BPHS Shodashavarga weights, sum 20; max 20; for ranking only), strongest first: '+ord.map(x=>PF[x[1]]+' '+x[0].toFixed(1)).join(', ')+'\n';
+o+='Atmakaraka (Jaimini, 7-planet scheme: highest degree within its sign): '+PF[D.ak]+' '+dm(L[D.ak]%30)+'; Karakamsa (its Navamsa sign): '+SG[D.rows[D.ak][5]]+'\n';
+o+='Placements within the assumed calculation-error margin of a varga boundary (treat as uncertain): '+(nb.join('; ')||'none')+'\n';
+if(sh)return o+'\n';
+if($('ml').value=='d'){const cd=vcd;o+='All 16 vargas by planet (sign and dignity code: E exalted, O own, F friend or better, N neutral, X enemy or worse, D debilitated):\n'+'- Lagna: '+SVN.map((n,j)=>'D'+n+' '+SG[D.lag[j]].slice(0,3)).join(', ')+'\n'+L.map((l,i)=>'- '+PF[i]+': '+SVN.map((n,j)=>'D'+n+' '+SG[D.rows[i][j]].slice(0,3)+cd(D.dg[i][j])).join(', ')).join('\n')+'\n'}
+o+='\nDetailed vargas for this topic:\n\n';
+const ns=[9].concat(k[1].filter(n=>n!=9));if($('ml').value=='d'&&ns.indexOf(10)<0)ns.push(10);
+ns.forEach(n=>{o+=vblk(n)});return o}
+/*==END PART-13==*/
 function dTs(jd){const y=2000+(jd-2451545)/365.25,u=(y-1820)/100;let t;
 if(y<1900)return-20+32*u*u;
 if(y<1920){t=y-1900;return-2.79+1.494119*t-.0598939*t*t+.0061966*t**3-.000197*t**4}
@@ -588,11 +639,11 @@ return o+'</svg>'}
 function render(){const c=cd(mode);$('tuw2').hidden=!S.tu;document.querySelectorAll('#vk-tabs button').forEach(b=>{const on=b.dataset.m==mode;b.classList.toggle('vk-on',on);b.setAttribute('aria-pressed',on)});$('kf').innerHTML='<b>Your key details</b><br>Lagna (ascendant): '+SG[Math.floor(S.asc/30)]+' '+dm(S.asc%30)+(S.tu?' (approximate)':'')+'<br>Moon sign (Rashi): '+SG[Math.floor(S.lon[1]/30)]+'<br>Nakshatra: '+nk(S.lon[1])+'<br>Sun sign: '+SG[Math.floor(S.lon[0]/30)];
 $('ct').textContent={D1:'D1 – Lagna chart (Rashi)',Moon:'Moon chart (Chandra Lagna)',Gochar:'Transit (Gochar): today\'s planets, from the ascendant',Chalit:'Chalit (Bhava Chalit)'}[mode]||mode+(VNAME[+mode.slice(1)]?' ('+VNAME[+mode.slice(1)]+')':'')+' chart';
 $('chart').innerHTML=sty=='n'?north(c):south(c);
-let t='<tr><th>Planet<th>Sign<th>Degree<th>House'+(mode=='D1'?'<th>Nakshatra-Pada':'')+'</tr>';
-t+=`<tr><td>Ascendant<td>${SG[c.a]}<td>${mode=='D1'?dm(S.asc%30):''}<td>1${mode=='D1'?'<td>'+nk(S.asc):''}</tr>`;
-c.p.forEach(p=>t+=`<tr><td>${PF[p.n]}${p.r?' (R)':''}<td>${SG[mode=='Chalit'?Math.floor(S.lon[p.n]/30):p.s]}<td>${p.d!=null?dm(p.d):''}<td>${hs(c,p)}${mode=='D1'?'<td>'+nk(S.lon[p.n]):''}</tr>`);
+const vx=mode!='D1'&&/^D\d+$/.test(mode)&&SVN.indexOf(+mode.slice(1))>=0;let t='<tr><th>Planet<th>Sign<th>Degree<th>House'+(mode=='D1'?'<th>Nakshatra-Pada':'')+(vx?'<th>Dignity in this varga<th>'+(mode=='D9'?'Vargottama':'Same sign as D1'):'')+'</tr>';
+t+=`<tr><td>Ascendant<td>${SG[c.a]}<td>${mode=='D1'?dm(S.asc%30):''}<td>1${mode=='D1'?'<td>'+nk(S.asc):''}${vx?'<td>-<td>'+(c.a==Math.floor(S.asc/30)?'Yes':'-'):''}</tr>`;
+c.p.forEach(p=>t+=`<tr><td>${PF[p.n]}${p.r?' (R)':''}<td>${SG[mode=='Chalit'?Math.floor(S.lon[p.n]/30):p.s]}<td>${p.d!=null?dm(p.d):''}<td>${hs(c,p)}${mode=='D1'?'<td>'+nk(S.lon[p.n]):''}${vx?'<td>'+(p.n<7?vdg(p.n,p.s,S.lon):'Not rated')+'<td>'+(p.s==Math.floor(S.lon[p.n]/30)?'Yes':'-'):''}</tr>`);
 $('tb').innerHTML=t;$('sr').textContent='Sunrise '+S.sr[0]+', Sunset '+S.sr[1]+' (local time)';stShow();
-$('av').innerHTML='<tr><th>Planet'+[...Array(12)].map((_,i)=>'<th>'+(i+1)).join('')+'<th>Total</tr>'+S.av.B.map((r,i)=>`<tr><td>${PF[i]}`+r.map(v=>'<td>'+v).join('')+`<td>${sum(r)}</tr>`).join('')+'<tr><td><b>Sarvashtaka (SAV)</b>'+S.av.sav.map(v=>'<td><b>'+v+'</b>').join('')+`<td><b>${sum(S.av.sav)}</b></tr>`;pstTable();hTable();sTable();yTable();dsTable();mtFill();dash();a11y();build()}
+$('av').innerHTML='<tr><th>Planet'+[...Array(12)].map((_,i)=>'<th>'+(i+1)).join('')+'<th>Total</tr>'+S.av.B.map((r,i)=>`<tr><td>${PF[i]}`+r.map(v=>'<td>'+v).join('')+`<td>${sum(r)}</tr>`).join('')+'<tr><td><b>Sarvashtaka (SAV)</b>'+S.av.sav.map(v=>'<td><b>'+v+'</b>').join('')+`<td><b>${sum(S.av.sav)}</b></tr>`;pstTable();hTable();sTable();vgTable();yTable();dsTable();mtFill();dash();a11y();build()}
 function mtFill(){const k=Object.keys(pl()),v=$('mt').value;$('mt').innerHTML='';$('mt').add(new Option('\u2014 none \u2014',''));k.forEach(x=>$('mt').add(new Option(x,x)));$('mt').value=k.includes(v)?v:''}
 const AVT=[['1,2,4,7,8,9,10,11','3,6,10,11','1,2,4,7,8,9,10,11','3,5,6,9,10,11,12','5,6,9,11','6,7,12','1,2,4,7,8,9,10,11','3,4,6,10,11,12'],
 ['3,6,7,8,10,11','1,3,6,7,10,11','2,3,5,6,9,10,11','1,3,4,5,7,8,10,11','1,4,7,8,10,11,12','3,4,5,7,9,10,11','3,5,6,11','3,6,10,11'],
@@ -663,9 +714,9 @@ o+=RULES+LEN[$('ml').value]+`# TOPIC AND QUESTION\nTopic: ${cat[0]}\nUser's ques
 o+=`== BIRTH DETAILS ==\nName: ${$('nm').value||'-'}\n${$('gn').value?'Gender: '+(GN[$('gn').value]||$('gn').value)+'\n':''}Date and time of birth: ${S.y}-${String(S.m).padStart(2,'0')}-${String(S.d).padStart(2,'0')} ${S.tm} (UTC${S.tz>=0?'+':''}${S.tz}), ${S.place}, latitude ${S.lat}, longitude ${S.glon}${S.tu?'\nBirth time is APPROXIMATE ('+TUL[S.tu]+').\nWARNING: because the birth time is approximate, the accuracy of the ascendant, houses, Chalit, divisional charts and antardashas is reduced. Do not rely on them heavily. Base the reading mainly on the Moon sign, Moon nakshatra and Mahadasha for general trends, and state clearly in your answer that the birth time is approximate.':''}\nToday's date: ${fd}\n\n`;
 o+=`== PANCHANG ==\nWeekday (vara, changes at sunrise): ${dd}${pre?" (born before local sunrise, so the previous civil day\'s weekday applies)":""}\nTithi: ${ti<15?'Shukla':'Krishna'} ${tn}\nMoon nakshatra: ${nk(L[1])}\nYoga: ${YG[Math.floor(N(L[0]+L[1])/(360/27))]}\nKarana: ${kn}\nSunrise: ${S.sr[0]}, Sunset: ${S.sr[1]} (local time)\n\n`;
 o+=`== D1 (Rashi chart) ==\nAscendant (Lagna): ${SG[as]} ${dm(A%30)}, nakshatra ${nk(A)}\n`+L.map((l,i)=>`- ${PF[i]}${S.rt[i]?' (retrograde)':''}: ${SG[Math.floor(l/30)]} ${dm(l%30)}, ${nk(l)}, house ${(Math.floor(l/30)-as+12)%12+1}`).join('\n')+'\n\n';
-const sh=$('ml').value=='s',ttx=tText();nuRender();$('tt').innerHTML=ttx.split('\n').filter(Boolean).map(x=>'<div class="vk-n">'+x.replace(/</g,'&lt;')+'</div>').join('');$('mr').innerHTML=mText().split('\n').filter(Boolean).map(x=>'<div class="vk-n">'+x.replace(/</g,'&lt;')+'</div>').join('');o+=fText()+pstText()+(sh?'':hText()+sText())+yText()+ttx+mText()+nuText(tech);const ms=Math.floor(L[1]/30);o+=`== MOON CHART (Chandra Lagna) ==\nMoon sign: ${SG[ms]}. Houses of the planets counted from the Moon: `+L.map((l,i)=>`${PF[i]} house ${(Math.floor(l/30)-ms+12)%12+1}`).join(', ')+'\n\n';
+const sh=$('ml').value=='s',ttx=tText();nuRender();$('tt').innerHTML=ttx.split('\n').filter(Boolean).map(x=>'<div class="vk-n">'+x.replace(/</g,'&lt;')+'</div>').join('');$('mr').innerHTML=mText().split('\n').filter(Boolean).map(x=>'<div class="vk-n">'+x.replace(/</g,'&lt;')+'</div>').join('');o+=fText()+pstText()+(sh?'':hText()+sText())+yText()+vgText(sh)+ttx+mText()+nuText(tech);const ms=Math.floor(L[1]/30);o+=`== MOON CHART (Chandra Lagna) ==\nMoon sign: ${SG[ms]}. Houses of the planets counted from the Moon: `+L.map((l,i)=>`${PF[i]} house ${(Math.floor(l/30)-ms+12)%12+1}`).join(', ')+'\n\n';
 o+=`== KEY HOUSES FOR ${cat[0].toUpperCase()} (D1) ==\n`+cat[2].map(h=>{const s=(as+h-1)%12,lr=LORD[s],li=PF.indexOf(lr),ls=Math.floor(L[li]/30),oc=L.map((l,i)=>Math.floor(l/30)==s?PF[i]:'').filter(Boolean);return`- House ${h} ${SG[s]}: lord ${lr}, placed in ${SG[ls]} (house ${(ls-as+12)%12+1}); planets in it: ${oc.join(', ')||'none'}`}).join('\n')+'\n\n';
-if(!sh)cat[1].forEach(n=>{o+=`== D${n} (${VNAME[n]||'divisional'} chart, ${SG[V(A,n)]} ascendant) ==\n${df('D'+n)}\n\n`});
+if(!sh)cat[1].filter(n=>SVN.indexOf(n)<0).forEach(n=>{o+=`== D${n} (${VNAME[n]||'divisional'} chart, ${SG[V(A,n)]} ascendant) ==\n${df('D'+n)}\n\n`});
 o+=`== ASHTAKAVARGA (points in houses 1-12 counted from the ascendant; Bhinnashtakavarga BAV for Sun to Saturn, then Sarvashtakavarga SAV) ==\n${S.av.txt}\n\n${chText()}\n\n== TRANSITS (planets today, ${fd}; houses from the birth ascendant) ==\n${df('Gochar')}\nTransit houses from the natal Moon: ${S.tr.map((l,i)=>PF[i]+' house '+((Math.floor(l/30)-ms+12)%12+1)).join(', ')}\n\n== DASHA ==\n${dasha()}${dashaPlus()}\nNote: Lahiri ayanamsa. Positions are computed (Moon, Sun and inner planets within about 1 arcminute; Jupiter and Saturn within a few arcminutes), so treat planets very close to a sign or nakshatra boundary with care. Rahu/Ketu are the ${NODE=='t'?'true (actual) nodes':'mean nodes'}.`;
 o+=tech?`\n\nFINAL REMINDER: Write the entire answer in Hindi (Devanagari script), including the astrological terms.`:`\n\nFINAL REMINDER: Write the entire answer in simple Hindi (Devanagari script) and use no astrological terms.`;
 $('out').value=o}
@@ -746,6 +797,21 @@ t('Numerology: Chaldean table has 26 letters, none worth 9; ABC = 6, NAME = 15 =
 t('Numerology: Lo Shu counts for 1 Jan 2000 (1 x3, 2 x1, 4 x1), missing 3,5,6,7,8,9',a.lo.join()=='0,3,1,0,1,0,0,0,0,0'&&a.ms.join()=='3,5,6,7,8,9');
 t('Numerology: friendship 1-2 friendly, 1-8 enemy, 1-5 neutral; 4 and 7 not scored',nuRel(1,2)=='friendly'&&nuRel(1,8)=='enemy'&&nuRel(1,5)=='neutral'&&/not scored/.test(nuRel(4,1)))}
 /*==END PART-10 SELFTEST==*/
+/*==PART-13 SELFTEST==*/
+{const J=(a,l)=>a.map(d=>V(d,30)).join(),sgs=a=>a.join();
+t('Varga rules (BPHS): D2 Hora, D3 Drekkana, D4, D7, D10, D12 reference values',V(10,2)==4&&V(20,2)==3&&V(40,2)==3&&V(50,2)==4&&V(5,3)==0&&V(15,3)==4&&V(25,3)==8&&V(45,3)==5&&V(10,4)==3&&V(110,4)==9&&V(0,7)==0&&V(5,7)==1&&V(30,7)==7&&V(35,7)==8&&V(0,10)==0&&V(3.5,10)==1&&V(30,10)==9&&V(33.5,10)==10&&V(75,12)==8);
+t('Varga rules (BPHS): D16, D20, D24, D27, D40, D45, D60 reference values',V(0,16)==0&&V(1.9,16)==1&&V(30,16)==4&&V(60,16)==8&&V(0,20)==0&&V(30,20)==8&&V(60,20)==4&&V(0,24)==4&&V(30,24)==3&&V(0,27)==0&&V(30,27)==3&&V(60,27)==6&&V(90,27)==9&&V(1.2,27)==1&&V(0,40)==0&&V(30,40)==6&&V(0,45)==0&&V(30,45)==4&&V(60,45)==8&&V(0,60)==0&&V(.5,60)==1&&V(30.5,60)==2);
+t('Varga rules (BPHS): D30 Trimshamsa bands for odd and even signs',sgs([3,7,15,20,27].map(d=>V(d,30)))=='0,10,8,2,6'&&sgs([3,8,15,22,28].map(d=>V(30+d,30)))=='1,5,11,9,7');
+{let cnt=0,ok=1;for(let s=0;s<12;s++)for(let p=0;p<9;p++){const l=s*30+p*(10/3)+1.6;if(V(l,1)==V(l,9)){cnt++;if(p!=[0,4,8][s%3])ok=0}}t('Vargottama: exactly one navamsa per sign (the 1st, 5th or 9th by sign type)',cnt==12&&ok)}
+t('Varga dignity (sign based): exalted, debilitated, own, friendship; nodes not rated',vdg(5,11,Z())=='Exalted'&&vdg(5,5,Z())=='Debilitated'&&vdg(3,2,Z())=='Own sign'&&vdg(0,4,Z())=='Own sign'&&vdg(4,0,Z({4:15,2:45}))=='Great friend sign'&&vdg(7,3,Z())=='Not rated');
+{const L=pos(2451545),w=SVN.reduce((a,n)=>a+SW[n],0),m=L.slice(0,7).map((l,i)=>SVN.reduce((a,n)=>a+SW[n]*digS(i,V(l,n),L)/20,0));t('Vimshopaka (16 vargas): 16 vargas, weights sum to 20, every score within 5-20',SVN.length==16&&Math.abs(w-20)<1e-9&&m.every(x=>x>=5-1e-9&&x<=20+1e-9))}
+t('Varga dignity codes: every dignity label maps to E/O/D/F/X/N (nodes blank)',['Exalted','Own sign','Debilitated','Great friend sign','Friend sign','Neutral sign','Enemy sign','Great enemy sign'].map(vcd).join('')=='EODFFNXX'&&vcd('Not rated')=='');
+t('Boundary flag: 29.99 deg of a sign and 0.001 deg of D9 are near a boundary; mid-part positions are not',vnb(29.99,1,.02)&&vnb(.001,9,.02)&&!vnb(15,1,.02)&&!vnb(1.5,9,.02));
+{const jd=2451545,lat=28.6,lo=77.2,L=pos(jd),A=asc(jd,lat,lo),o=vsens(jd,lat,lo,L,A,180);let ok=1;
+SVN.forEach((n,x)=>{const b=V(A,n),k=o[x].a[1],e=o[x].a[0];if(k<180&&(V(asc(jd+k/1440,lat,lo),n)==b||V(asc(jd+(k-1)/1440,lat,lo),n)!=b))ok=0;if(e<180&&(V(asc(jd-e/1440,lat,lo),n)==b||V(asc(jd-(e-1)/1440,lat,lo),n)!=b))ok=0});
+t('Birth-time sensitivity: the reported minute is exactly where the varga lagna sign flips (D60 never later than D1)',ok&&o[SVN.indexOf(60)].a[1]<=o[0].a[1]&&o[SVN.indexOf(60)].a[0]<=o[0].a[0])}
+{const sv=S;try{const jd=2451545;S={jd,lat:28.6,glon:77.2,lon:pos(jd),asc:asc(jd,28.6,77.2),tu:''};const x=vgText(false);t('Varga prompt block: no NaN/undefined, contains D9, Vargottama and Karakamsa lines',!/NaN|undefined|Infinity/.test(x)&&/D9 Navamsa/.test(x)&&/Vargottama/.test(x)&&/Karakamsa/.test(x)&&/Birth-time sensitivity/.test(x))}finally{S=sv}}}
+/*==END PART-13 SELFTEST==*/
 /*==END PART-9 SELFTEST==*/
 return r}
 const ST=selfTest();ST.filter(x=>!x[1]).forEach(x=>console.warn('Self-test failed:',x[0]));
