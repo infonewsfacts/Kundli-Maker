@@ -4,7 +4,7 @@
 =====================================================================
 VK BUILD MANIFEST  (read this first; keep it updated at the end of every part)
 Project : Vedic Kundli tool -> upgrade to "advanced, verified-accurate" in 9 parts
-Status  : PARTS DONE = 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16  |   NEXT PART = none (ALL DONE; Parts 10-16 added on request)   |   TOTAL = 16
+Status  : PARTS DONE = 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17  |   NEXT PART = none (ALL DONE; Parts 10-17 added on request)   |   TOTAL = 17
 Page note: this comment is invisible to visitors. Strip it only after Part 9.
 
 HOW TO CONTINUE IN A NEW CHAT
@@ -80,6 +80,12 @@ CHANGELOG
          Full adds: fullText() = transit nakshatras with lords, all seven Chara karakas, Uchcha/Dig/Naisargika/Kendra components, full Prastarashtakavarga (contributors per house, totals equal BAV), antardashas of the next two Mahadashas; Numerology is always included in Full; all 16 vargas with house numbers and D10 in the varga block; nakshatra lord shown for every planet, the Lagna and the Moon (nkl()). 2 more self-tests. Markers: /*==PART-14==*/.
  Part 15: PROMPT ORDER FIX (on request). An AI (Claude) answered "dasha dates not in the data" because the "== DASHA ==" block (dasha() + dashaPlus()) was the very last block of a long Full prompt and was cut off or not read. The block now sits right after "== D1 ==" (before topic facts, status, houses, strength, yogas, varga, transit timing, matching, numerology, full data); the old copy at the end was removed (dates are not duplicated). New STRICT RULE 6 tells the AI to read the DASHA block before saying a dasha date is missing. Markers: /*==PART-15==*/.
  Part 16: SUB-NICHE RECIPES + BALANCED PROMPT (on request). Goal: the prompt must be neither too small nor too long, and must carry exactly the calculations that match the user's question. Step 2 now shows optional tick-boxes of sub-topics under the Topic (SUB table: 35 recipes over general, love, marriage, career, wealth, health, education, children; daily has none). Each recipe = key houses in importance order (h), karaka planets (k), varga charts (v), timing flag (t), partner flag (p), auto-detect keywords in English/Hinglish/Hindi (kw) and an instruction for the AI (f). If the user ticks nothing, up to 3 sub-topics are auto-detected from the question and used (the hint under the boxes says so); ticked boxes always win. tkH()/tkK()/tkV() give the effective houses (round-robin union, max 7), karakas (max 5) and vargas (max 4); with no sub-topic they fall back to the old CAT/KAR defaults, so old behaviour is unchanged. fText, tText windows, KEY HOUSES and vgText now use them. New prompt blocks: "== FOCUS ==" (sub-topics, houses, karakas, vargas, timing yes/no, partner chart present or not) and "== ANSWER CARD ==" (about 2 KB: Lagna/Moon/Sun, dasha now with dates and next antardashas, dasha link to the focus houses, focus houses with lord/dignity/SAV/double transit, karakas, varga signs with dignity codes and vargottama, double-transit windows if timing is asked, yogas found, strongest/weakest SAV houses), both placed BEFORE the chart data; a short "# BEFORE YOU ANSWER" checklist sits at the end next to the final reminder. Select vk-dl is now "Prompt size": Balanced (new default, value b: card + focus + topic data, no Strength block, no duplicate Key-houses block, no FULL DATA, numerology only if Always or the question mentions it), Full (f) and Compact (c, no card). isFull() now means value f only. A live line under the prompt box shows the word count and a size verdict (szCls: under 1800 small, up to 4600 good, up to 6200 large, above huge). Measured on a test chart (words): Balanced 3.5k-4.0k, Full 5.5k-5.9k, Compact 3.6k-4.2k. 4 more self-tests (63 total). Markers: /*==PART-16==*/. Not built: partner-side recipes read the existing Kundli matching block only; sub-topic choice is not saved with profiles.
+ Part 17: COMPACT REPORT + TXT DOWNLOAD (on request). The prompt was too long (about 3,700 words Standard, 5,700 Full) mostly because the same facts were repeated in ANSWER CARD, FOCUS, TOPIC FACTS, KEY HOUSES, HOUSES, PLANET STATUS, DASHA LORDS, MOON CHART, CHALIT and TRANSITS blocks, and because rules were repeated per block.
+         build() now calls c17() (Part 17 code, markers PART-17): INSTRUCTIONS (role, language, audience/answer structure, rules, length) > QUESTION (topic, question, sub-topics with their guidance, key houses, karakas, vargas, timing flag, dasha link, double transit now, SAV strongest/weakest; this replaces FOCUS + ANSWER CARD + TOPIC FACTS) > LEGEND (abbreviations and all calculation rules written once) > CHART DATA:
+         birth + panchang, PLANETS (one line per planet: position, nakshatra and lord, H, chalit H, M = house from Moon, dignity, natural nature, function for this Lagna with houses ruled, aspects with planets there, retrograde/combust/Neecha Bhanga, MD/AD/PD/SD tags, star for karakas; replaces D1 + PLANET STATUS + DASHA LORDS + MOON CHART + CHALIT list + node dispositor),
+         DASHA (one list per level with arrows), HOUSES (one line per house with Chalit madhya, lord placement, planets, aspects, SAV; key houses starred), YOGAS (rule text of found ones, not-found names), VARGA (summary, D9 and topic vargas in one line per planet; Deep/Full also all 16 vargas as Dn:sign/house/dignity cells), TRANSIT TIMING, ASHTAKAVARGA, TRANSITS TODAY (with H and M; Full adds nakshatra and kakshya), matching and numerology blocks unchanged, Full adds EXTRA CALCULATIONS (strength, Vimshopaka Shadvarga, Chara karakas, Prastarashtakavarga, next two Mahadashas).
+         No calculation changed: every value still comes from stat(), hrows(), yogas(), dasInfo(), vdata(), tdata(), avk(), sdata(). 5 new self-tests compare the new report with the older dasha, yoga and transit text so no date, yoga or house is lost. Old text builders (fText, acText, focText, hText, pstText, buildLegacy) stay in the file for the older self-tests but are not used.
+         Prompt size select now has two choices: Standard (compact, focused on the question) and Full; the old Compact choice was almost identical to Balanced and was removed. Step 3 has two options: Copy prompt, and Download TXT file (same text, name Kundli_<name>_<date>.txt) plus a button that copies a short message to send with the uploaded file.
 KNOWN LIMITS (carry forward): varga houses are whole-sign from the varga lagna and no varga aspects are computed; Vimshopaka weights and the Karakamsa 7-planet scheme differ between books; D40, D45 and D60 flip with arcminute errors or a 1-2 minute birth-time error, so use the "!" flags and the sensitivity table; strength scores are partial and only for ranking, never call them Shadbala rupas; Yoga rules differ between traditions (Manglik house 2, Kaal Sarp reverse side, Raja/Dhana are simplified pair rules); Sade Sati: today in Part 5, timeline in Part 7; double transit ignores kakshya/BAV and is counted from Lagna only; Dasha uses 365.25-day years (some software uses 360 or 365.2425, dates can differ by days); Dignity is sign-based (Moon in Taurus / Mercury in Virgo 15-20 are reported Exalted); Rahu/Ketu get no dignity or aspects;
          functional nature and Neecha Bhanga use simplified rules (stated in the prompt); Mars..Saturn use Keplerian elements (few arcmin error, best 1800-2050); no nutation applied to Sun (<0.01 deg);
          Lahiri ayanamsa only; Chalit uses Sripati (Porphyry-style madhya, sandhi = midpoints), unreliable above ~66 deg latitude.
@@ -203,6 +209,12 @@ body{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(s
 @media print{#vk .vk-np,#vk .vk-ad,.vk-ad,#vk .vk-tabs,#vk-ready,#vk #vk-act{display:none!important}#vk #vk-ph{display:block;font-weight:600;margin:0 0 8px}#vk{font-size:12px}#vk table{break-inside:avoid}#vk h3{break-after:avoid}#vk .vk-card{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<style id="vk-p17">
+#vk .vk-opt{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:10px 0;background:#fff}
+#vk .vk-opt button{margin-top:8px}
+#vk .vk-opt .vk-tabs{margin:8px 0 0}
+@media print{#vk .vk-opt{display:none!important}}
+</style>
 <style id="vk-p16">
 #vk .vk-subs{display:grid;grid-template-columns:1fr;gap:6px;margin:6px 0}
 #vk .vk-subs label{display:flex;align-items:flex-start;gap:8px;margin:0;padding:8px 10px;background:#fff;border:1px solid var(--bd);border-radius:8px;font-weight:500;font-size:14px;line-height:1.4;cursor:pointer}
@@ -246,14 +258,17 @@ body{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(s
 <label>Answer style</label><select id="vk-ans"><option value="simple">Simple and clear (easy language, no astrology jargon)</option><option value="tech">Detailed (with astrological terms)</option></select>
 <label>Rahu / Ketu type</label><select id="vk-nd"><option value="m">Mean node (traditional default)</option><option value="t">True node (actual position)</option></select>
 <label>Answer length</label><select id="vk-ml"><option value="m">Standard</option><option value="s">Short (about 150 words, smaller prompt)</option><option value="d">Deep (long, detailed)</option></select>
-<label>Prompt size</label><select id="vk-dl"><option value="b" selected>Balanced: focused on your question (recommended)</option><option value="f">Full: every calculation this tool can do (very long)</option><option value="c">Compact: smaller prompt (with Short answer length it also trims the data)</option></select>
+<label>Prompt size</label><select id="vk-dl"><option value="b" selected>Standard: compact and focused on your question (recommended)</option><option value="f">Full: every calculation this tool can do (longest; best sent as a TXT file)</option></select>
 <label>Numerology (Ank Jyotish)</label><select id="vk-nu"><option value="a">Auto (only when your question mentions numbers, name or lucky things)</option><option value="y">Always include</option><option value="n">Do not include</option></select>
 <label>Your question or situation</label><textarea id="vk-q" style="min-height:80px;font:inherit" placeholder="e.g. Why do my relationships keep following the same pattern? What should I focus on in my love life this year?"></textarea>
 <div class="vk-n" id="vk-err" role="alert" style="color:#b3261e;font-weight:600" hidden></div>
 <button id="vk-go">Create my prompt</button>
 </div>
 <div id="vk-res" hidden><div id="vk-ph"></div><div class="vk-ready" id="vk-ready" role="status" hidden><button type="button" class="vk-x" id="vk-rx" aria-label="Close this message">&times;</button><b id="vk-rt"></b><p id="vk-rp"></p><button type="button" class="vk-sec vk-auto" id="vk-ca" hidden style="margin-top:10px">Copy again</button></div>
-<div class="vk-card vk-np"><h3 style="margin-top:0">Step 3 &#183; Copy your prompt</h3><div class="vk-n">Paste it into ChatGPT, Claude or Gemini. The prompt tells the AI to reply in simple Hindi.</div><button id="vk-cp">Copy prompt</button><div class="vk-tabs"><span class="vk-n" style="margin:0">Copy and open:</span><a class="vk-ai" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="vk-ai" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a class="vk-ai" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div><textarea id="vk-out" style="margin-top:8px"></textarea><div class="vk-n" id="vk-sz" role="status"></div></div>
+<div class="vk-card vk-np"><h3 style="margin-top:0">Step 3 &#183; Get your prompt</h3><div class="vk-n">One compact report: instructions, your question and all chart data. It tells the AI to reply in simple Hindi. Both options give exactly the same text.</div>
+<div class="vk-opt"><b>Option 1 &#183; Copy and paste</b><div class="vk-n">Paste it into ChatGPT, Claude or Gemini.</div><button id="vk-cp">Copy prompt</button><div class="vk-tabs"><span class="vk-n" style="margin:0">Copy and open:</span><a class="vk-ai" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="vk-ai" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a class="vk-ai" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div></div>
+<div class="vk-opt"><b>Option 2 &#183; TXT file</b><div class="vk-n">Download the file and upload it in any AI chat (Gemini, ChatGPT, Claude). The AI reads the whole file, so nothing is skipped. Send the short message below together with the file.</div><button id="vk-dlb">Download TXT file</button><button id="vk-cm" class="vk-sec">Copy the short message to send with the file</button><div class="vk-n" id="vk-dn" role="status"></div></div>
+<textarea id="vk-out" style="margin-top:8px"></textarea><div class="vk-n" id="vk-sz" role="status"></div></div>
 <div class="vk-ad" data-slot="mid" hidden></div>
 <div class="vk-card" id="vk-kf"></div>
 <div class="vk-tabs" id="vk-act"><button id="vk-pp" class="vk-sec vk-auto">Print / save as PDF</button><button id="vk-cs" class="vk-sec vk-auto">Copy summary</button><button id="vk-sh" class="vk-sec vk-auto" hidden>Share summary</button></div><div class="vk-n">The summary includes your birth date and place. It is copied or shared only when you tap a button.</div>
@@ -751,7 +766,7 @@ general:[
 let SUBU=[];
 const TMR=/\b(kab|kitne|kitna|when|how soon|how long|by when|timing|timeline|which year|kis saal)\b|कब|कितने|कितना|किस साल/i,
 uni=(a,k,c)=>{const r=[];for(let i=0;r.length<c;i++){let m=0;a.forEach(s=>{if(i<s[k].length){m=1;const x=s[k][i];if(r.indexOf(x)<0&&r.length<c)r.push(x)}});if(!m)break}return r},
-szCls=w=>w<1800?'small':w<=4600?'good':w<=6200?'large':'huge';
+szCls=w=>w<1200?'small':w<=4200?'good':w<=6000?'large':'huge';
 function subDetFor(topic,q){const sc=(SUB[topic]||[]).map(s=>{const m=String(q).match(new RegExp(s.kw.source,'gi'));return[s,m?m.length:0]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);return sc.slice(0,3).map(x=>x[0])}
 function subSel(){const L=SUB[$('cat').value]||[],u=L.filter(s=>SUBU.indexOf(s.id)>=0);return u.length?u:subDetFor($('cat').value,$('q').value)}
 function tkH(){const s=subSel();return s.length?uni(s,'h',7).sort((a,b)=>a-b):CAT[$('cat').value][2]}
@@ -782,13 +797,145 @@ o.push((tkT()?'8':'7')+'. Yogas and doshas found: '+(fo.join(', ')||'none')+'. S
 return o.join('\n')+'\n\n'}
 function topTxt(){return focText()+(isComp()?'':acText())}
 function chkText(tech){return'\n\n# BEFORE YOU ANSWER (check silently'+(tech?'':'; never mention this checklist or any astrological term')+')\n1. The current dasha and its dates are in the DASHA block'+(isComp()?'':' and the ANSWER CARD')+'; read them before saying a date is missing.\n2. Every key house and karaka in TOPIC FACTS'+(isComp()?'':', FOCUS and the ANSWER CARD')+' has been considered, and every listed sub-topic is answered.\n3. Any date you give comes from the DASHA, TRANSIT TIMING or MATCHING blocks; any other timing is called approximate.\n4. Strong and weak indications are kept apart, and uncertainty is stated honestly (approximate birth time, simplified rules).'+(tech?'\n5. After each conclusion, name in brackets the placement, dasha or transit it rests on.':'')}
-function szUpd(o){const w=o.trim().split(/\s+/).length,c=szCls(w),m={small:'Small: the AI gets limited detail. Choose Balanced for a better answer.',good:'Good size: detailed enough for an accurate answer and short enough for ChatGPT, Gemini and Claude to read fully.',large:'Large: some AI apps may overlook parts of it. Balanced usually gives the most accurate answer.',huge:'Very large: parts may be skipped. Choose Balanced or Compact.'}[c];$('sz').textContent='Prompt size: about '+w.toLocaleString('en-US')+' words. '+m;$('sz').style.color=c=='good'?'':c=='large'?'#8a4b00':'#b3261e'}
+function szUpd(o){const w=o.trim().split(/\s+/).length,c=szCls(w),m={small:'Small: the AI gets limited detail. Choose Standard or Full for a better answer.',good:'Good size: detailed enough for an accurate answer and short enough for ChatGPT, Gemini and Claude to read fully.',large:'Large: if an AI app skips parts of a pasted prompt, use the TXT file option (Option 2) or choose Standard.',huge:'Very large: use the TXT file option (Option 2) or choose Standard.'}[c];$('sz').textContent='Prompt size: about '+w.toLocaleString('en-US')+' words. '+m;$('sz').style.color=c=='good'?'':c=='large'?'#8a4b00':'#b3261e'}
 function subHint(){const L=SUB[$('cat').value]||[],w=$('subs'),u=L.filter(s=>SUBU.indexOf(s.id)>=0),d=u.length?[]:subDetFor($('cat').value,$('q').value);[].forEach.call(w.querySelectorAll('label'),l=>{l.className=(l.querySelector('input').checked?'on ':'')+(d.some(s=>s.id==l.getAttribute('data-id'))?'det':'')});
 let t=u.length?'Using your choice: '+u.map(s=>s.l).join('; ')+'.':d.length?'Detected from your question and used automatically: '+d.map(s=>s.l).join('; ')+'. Tick boxes above to choose yourself.':'Optional. Leave all unticked for a general reading of this topic.';
 if(tkP()&&!mdata())t+=' For the partner\'s side, create the partner\'s chart once and pick it under Kundli matching below.';$('subh').textContent=t}
 function subRender(){const L=SUB[$('cat').value]||[],w=$('subs');w.innerHTML='';L.forEach(s=>{const l=document.createElement('label'),i=document.createElement('input'),sp=document.createElement('span');l.setAttribute('data-id',s.id);i.type='checkbox';i.value=s.id;i.checked=SUBU.indexOf(s.id)>=0;i.onchange=()=>{SUBU=[].map.call(w.querySelectorAll('input:checked'),x=>x.value);subHint();build()};sp.textContent=s.l;l.appendChild(i);l.appendChild(sp);w.appendChild(l)});$('subw').hidden=!L.length;subHint()}
 /*==END PART-16==*/
-function build(){if(!S)return;const cat=CAT[$('cat').value],A=S.asc,as=Math.floor(A/30),L=S.lon,fd=(q=>q.getFullYear()+'-'+String(q.getMonth()+1).padStart(2,'0')+'-'+String(q.getDate()).padStart(2,'0'))(new Date(S.now)),tech=$('ans').value=='tech';
+/*==PART-17==*/
+/* Part 17: COMPACT REPORT. build() now writes one compact report (instructions + question + legend + data) instead of the long Part 1-16 layout.
+   Every number still comes from the same engine functions (stat, hrows, yogas, dasInfo, vdata, tdata, avk ...). Only the layout changed:
+   one line per planet (position, nakshatra, houses, chalit, Moon-house, dignity, nature, function, aspects, flags), one line per house (lord, planets, aspects, SAV),
+   rules and abbreviations written once in LEGEND, dasha dates in one list per level, topic facts and answer card merged into QUESTION.
+   The same text is used for "Copy prompt" and for the "Download TXT" file. Old text builders (fText, acText, focText, hText, pstText ...) are kept for the self-tests but are no longer used by build(). */
+const dg2=d=>String(d||'').replace(/ sign$/,''),
+dc2=g=>({'Exalted':'Ex','Own sign':'Ow','Great friend sign':'GF','Friend sign':'Fr','Neutral sign':'Ne','Enemy sign':'En','Great enemy sign':'GE','Debilitated':'Db'})[g]||'',
+ar2=x=>iso(x.s)+'→'+iso(x.e),
+LEN2={s:'Short: at most 150 words, only the 3 most important points.',m:'Standard: about 300-450 words.',d:'Deep: a full analysis of up to about 900 words, with reasons.'};
+function c17Head(tech){
+const L=[
+'# INSTRUCTIONS (for the AI: read this whole file, follow it, then answer the QUESTION)',
+tech?'Role: expert Vedic astrologer (Jyotish, Parashari tradition). Use ONLY the chart data below (sidereal zodiac, Lahiri ayanamsa, whole-sign houses, Vimshottari dasha). Do not recalculate positions, invent placements or ask for more information.':'Role: expert Vedic astrologer (Jyotish, Parashari tradition). Analyze the chart data below silently and use ONLY that data. Do not recalculate positions, invent placements or ask for more information.',
+tech?'Language (overrides everything): write the ENTIRE answer in Hindi (Devanagari script), even if the question is in English or Hinglish. Write astrological terms in Devanagari with their standard Hindi/Sanskrit names (लग्न, भाव, राशि, नक्षत्र, महादशा, अंतर्दशा, गोचर) and keep explanations in clear, simple Hindi.':'Language (overrides everything): write the ENTIRE answer in simple, natural Hindi in Devanagari script, the way a caring friend would speak, even if the question is in English or Hinglish. Use everyday Hindi words, no heavy Sanskrit.',
+tech?'Task: give a detailed reading on the topic and question. Cover, as relevant: (1) the relevant houses, their lords and the natural significators (karakas); (2) the matching divisional charts and the Ashtakavarga strength of the relevant houses; (3) the current Mahadasha/Antardasha/Pratyantar and the current transits, including transits from the natal Moon; (4) likely time windows with reasoning; (5) practical remedies and guidance; (6) an honest statement of uncertainty and limitations. Support every conclusion with specific placements from the data and keep strong indications apart from weak or mixed ones. No absolute predictions, no fear-based statements.':'Audience: the reader knows nothing about astrology. The answer must contain NO astrological terms (no planets, houses, signs, nakshatras, dashas, yogas, transits, chart or astrology) and must never explain how you reached a conclusion. Be warm, practical and honest; no fear-based or alarming statements, no absolute predictions.\nAnswer structure: (1) direct answer to the question in 1-2 sentences; (2) explanation in plain everyday language of how the situation is likely to unfold and what may come next; (3) rough timing in calendar terms (for example "over the next 6-12 months"), never dasha names or planetary periods; (4) 3-5 simple do and avoid points; (5) one honest closing line: this is guidance, not a guarantee. Keep it short, personal, in small paragraphs.',
+'Rules: (1) Use ONLY facts in CHART DATA; if something is not listed, say "not in the data". (2) Every claim must rest on a listed placement, dasha or transit; never invent degrees, dates, yogas or planets. (3) Quote dates only from the DASHA, TRANSIT TIMING and MATCHING blocks; other timing must be called approximate. (4) "Not found" yogas are absent; strength numbers only rank (not Shadbala). (5) If indications conflict, say so and show the uncertainty; no fear-based, medical, legal or financial certainty, no predictions of death or accidents. (6) The DASHA block holds all dasha dates (Mahadasha to current Sookshma): read it before saying a date is missing.',
+'Length: '+LEN2[$('ml').value]];
+return L.join('\n')+'\n\n'}
+function c17Legend(){
+return'# LEGEND (read once; used everywhere below)\nH = house from Lagna (whole-sign, Lahiri sidereal). M = house from the natal Moon. chalit = Sripati Bhava Chalit house. * = key house for this question. ★ = karaka for this question. MD / AD / PD / SD = current Mahadasha / Antardasha / Pratyantar / Sookshma lord. SAV: 28 or more good, below 28 low (average 28.1). R = retrograde.\nDignity is by sign only: Exalted, Own, Great friend, Friend, Neutral, Enemy, Great enemy, Debilitated (5-fold friendship = natural + temporary). Rahu and Ketu get no dignity or aspects (traditions differ) and count as natural malefics.\nPlanet rules: combustion orbs Moon 12, Mars 17, Mercury 14 (12 if retrograde), Jupiter 11, Venus 10 (8 if retrograde), Saturn 15; aspects Mars 4/7/8, Jupiter 5/7/9, Saturn 3/7/10, others 7th; functional nature is a simplified lordship rule (Yogakaraka = rules a kendra and a trikona); Neecha Bhanga uses the basic rule.\nVarga rules: standard Parashari (BPHS) formulas; a house in a varga = whole sign counted from that varga\'s own lagna; dignity there is sign-based using D1 friendships; no Moolatrikona degree test, no varga aspects, no node dignity. Dasha: 365.25-day years from the Moon\'s nakshatra balance.\nAccuracy: Moon, Sun and inner planets within about 1 arcminute, Jupiter and Saturn within a few arcminutes; treat planets very close to a sign or nakshatra boundary with care. Rahu and Ketu are the '+(NODE=='t'?'true (actual) nodes':'mean nodes')+'.\n\n'}
+function c17Question(cat){
+const s=subSel(),tm=tkT(),hs=tkH(),ks=tkK(),vs=tkV(),R2=stat(S.lon,S.asc,S.rt),D=dasInfo(S.birth,S.lon[1],S.now),T=S.t7||(S.t7=tdata()),n=T.iv[0],Z=sdata(),
+us=SUB[$('cat').value]&&SUB[$('cat').value].some(x=>SUBU.indexOf(x.id)>=0),q=$('q').value.trim(),hl=a=>a.map(x=>'H'+x[1]+' ('+x[0]+')').join(', ');
+let o='# QUESTION\nTopic: '+cat[0]+'\nUser\'s question / context: '+(q||'(none, give a general reading for this topic)')+'\n';
+if(s.length)o+='Sub-topics ('+(us?'chosen by the user':'detected from the question')+', answer each): '+s.map(x=>x.l).join('; ')+'\n';
+o+='Focus: key houses '+hs.map(h=>'H'+h).join(', ')+' (marked *) | karakas '+ks.map(i=>PF[i]).join(', ')+' (marked ★) | divisional charts '+vs.map(x=>'D'+x).join(', ')+' | timing question: '+(tm?'YES, give dated windows using only dates from the DASHA and TRANSIT TIMING blocks':'no')+'\n';
+s.forEach(x=>{o+='- '+x.l+': '+x.f+'\n'});
+if(tkP())o+='Partner: '+(mdata()?'a second chart is given in the KUNDLI MATCHING block; use it for the partner side.':'NO partner chart is given. Do not invent partner details; describe only what the user\'s own chart shows.')+'\n';
+if(D.sd)o+='Dasha link to key houses: '+[[D.md.l,'Mahadasha'],[D.ad.l,'Antardasha']].map(x=>{const i=pfi(x[0]),r=R2[i];return x[1]+' '+PF[i]+' rules '+(r.ru.length?'H'+r.ru.join(',H'):'no house (node)')+', sits in H'+r.h+'; touches key houses '+(hs.filter(h=>r.ru.includes(h)||r.h==h).map(h=>'H'+h).join(',')||'none')}).join('; ')+'\n';
+o+='Double transit now (Jupiter and Saturn together) in key houses: '+(hs.filter(h=>n.d.includes(h)).map(h=>'H'+h).join(', ')||'none')+' (all houses active now: '+(n.d.map(h=>'H'+h).join(', ')||'none')+')\n';
+o+='SAV strongest houses: '+hl(Z.hs.slice(0,3))+'; weakest: '+hl(Z.hs.slice(-3).reverse())+'\n\n';
+return o}
+function c17Planets(){
+const L=S.lon,R2=stat(L,S.asc,S.rt),as=sg30(S.asc),ms=sg30(L[1]),D=dasInfo(S.birth,L[1],S.now),ks=tkK(),A=S.asc;
+const tg=i=>D.sd?[[D.md,'MD'],[D.ad,'AD'],[D.pd,'PD'],[D.sd,'SD']].filter(x=>pfi(x[0].l)==i).map(x=>x[1]).join(','):'';
+let o='Lagna: '+SG[as]+' '+dm(A%30)+', '+nk(A)+' (lord '+nkl(A)+'). Moon sign (Chandra Lagna): '+SG[ms]+'.\n';
+o+=L.map((l,i)=>{const r=R2[i],a=sg30(l),b=bh(l,S.cu),m=(a-ms+12)%12+1,t=tg(i),fl=[r.r?'retrograde':'',r.cb?'COMBUST':'',r.nb].filter(Boolean).join(', ');
+let x='- '+PF[i]+(ks.includes(i)?'★':'')+(t?' ['+t+']':'')+': '+SG[a]+' '+dm(l%30)+', '+nk(l)+' (lord '+nkl(l)+') | H'+r.h+', chalit H'+b+(b!=r.h?' (SHIFTED)':'')+', M'+m;
+if(i<7)x+=' | '+dg2(r.d)+' | natural '+r.nat+' | for this Lagna: '+r.f+' (rules H'+r.ru.join(',H')+') | aspects H'+r.a.hs.join(',H')+(r.a.pl.length?' (planets there: '+r.a.pl.join(', ')+')':'');
+else x+=' | no dignity or aspects assigned | natural malefic | acts through its sign lord '+PF[LI[a]]+' (in H'+((sg30(L[LI[a]])-as+12)%12+1)+')';
+return x+(fl?' | '+fl:'')}).join('\n')+'\n';
+return o+'\n'}
+function c17Houses(){
+const H=hrows(),sv=S.av.sav,hk=tkH();
+return H.rows.map(r=>'- H'+r.h+(hk.includes(r.h)?'*':'')+' '+SG[r.s]+' (madhya '+SG[sg30(r.c)]+' '+dm(r.c%30)+'): lord '+PF[r.k]+' in H'+r.lh+' '+SG[r.ls]+' ('+dg2(r.d)+'); planets: '+(r.pl.join(', ')||'none')+'; aspected by: '+(r.ah.join(', ')||'none')+'; SAV '+sv[r.h-1]+(hk.includes(r.h)?(sv[r.h-1]>=28?' (good)':' (low)'):'')).join('\n')+'\nConjunctions (same sign): '+cjs(H.pl,sg30(S.asc))+'\n\n'}
+function c17Yogas(){
+const Y=yogas(S.lon,S.asc,S.rt,S.tr[6]),fo=Y.filter(y=>y.f),nf=Y.filter(y=>!y.f),cx=nf.filter(y=>y.c),pm=/ yoga \(Pancha Mahapurusha\)$/,pn=nf.filter(y=>pm.test(y.n)).map(y=>y.n.replace(pm,'')),rn=nf.filter(y=>!pm.test(y.n)).map(y=>y.n);
+return(fo.map(y=>'- FOUND: '+y.n+' - '+y.t).join('\n')||'- none found')+(cx.length?'\n'+cx.map(y=>'- '+y.n+': '+y.c).join('\n'):'')+'\nChecked and NOT found: '+rn.concat(pn.length?['Pancha Mahapurusha ('+pn.join(', ')+')']:[]).join(', ')+(S.tu?'\nNote: birth time is approximate, so lagna-based yogas are uncertain.':'')+'\n\n'}
+function c17Dasha(sh){
+const D=dasInfo(S.birth,S.lon[1],S.now),now=x=>S.now>=x.s&&S.now<x.e?' <=NOW':'',f=x=>DL[x.l]+' '+ar2(x)+now(x);
+let o='Mahadasha (first = balance left at birth): '+D.mds.map(f).join('; ')+'\n';
+if(!D.sd)return o+'(today is outside the 120-year range)\n\n';
+const ads=dlev(D.md.l,D.md.s,D.md.e-D.md.s),pds=dlev(D.ad.l,D.ad.s,D.ad.e-D.ad.s),nx=D.up[0],R2=stat(S.lon,S.asc,S.rt),u=360/27,m=S.lon[1]%u,
+h=(sg30(S.lon[pfi(D.ad.l)])-sg30(S.lon[pfi(D.md.l)])+12)%12+1,sp=N(pos(S.jd+.5)[1]-pos(S.jd-.5)[1])/1440,sens=(sp*DY[D.l0]/u*365.25).toFixed(1);
+o+='NOW: '+DL[D.md.l]+' Mahadasha > '+DL[D.ad.l]+' Antardasha > '+DL[D.pd.l]+' Pratyantar > '+DL[D.sd.l]+' Sookshma (Sookshma '+ar2(D.sd)+')\n';
+o+='Antardashas in '+DL[D.md.l]+' Mahadasha: '+ads.map(f).join('; ')+'\n';
+o+='Pratyantars in '+DL[D.md.l]+'-'+DL[D.ad.l]+': '+pds.map(f).join('; ')+'\n';
+if(nx)o+='Pratyantars in next Antardasha '+DL[nx.md]+'-'+DL[nx.l]+': '+dlev(nx.l,nx.s,nx.e-nx.s).map(f).join('; ')+'\n';
+o+='Upcoming antardashas: '+D.up.map(x=>DL[x.md]+'-'+DL[x.l]+' '+ar2(x)).join('; ')+'\n';
+o+='Mahadasha-Antardasha relation: '+DL[D.ad.l]+' is in house '+h+' from '+DL[D.md.l]+([6,8,12].includes(h)?' (6/8/12: strained relation)':[1,4,5,7,9,10].includes(h)?' (supportive relation)':' (mixed relation)')+'\n';
+o+='Timing sensitivity: a 1-minute error in birth time shifts all dasha dates by about '+sens+' days.'+(Math.min(m,u-m)<.25?' WARNING: the Moon is very close to a nakshatra boundary, so the whole dasha sequence is sensitive to the exact birth time.':'')+'\n\n';
+return o}
+function c17vblk(n){
+const D=vdata(),j=SVN.indexOf(n),la=D.lag[j],L=S.lon,hf=s=>(s-la+12)%12+1,oc=s=>L.map((l,i)=>D.rows[i][j]==s?PF[i]:'').filter(Boolean),ll=LI[la],X=vs()[j],T=m=>m>=180?'more than 180':'about '+m,
+pd=i=>SG[D.rows[i][j]]+' (H'+hf(D.rows[i][j])+(i<7?', '+dg2(D.dg[i][j]):'')+')';
+let o='-- D'+n+' '+vnm(n)+': lagna '+SG[la]+'; lagna lord '+PF[ll]+' in '+pd(ll)+'\n';
+o+=L.map((l,i)=>PF[i]+' '+pd(i)+' [D1 '+SG[D.rows[i][0]]+']'+(n==9&&D.vt[i]?' VARGOTTAMA':'')+(D.nbd[i][j]?' NEAR-BOUNDARY(uncertain)':'')).join('; ')+'\n';
+o+='Key houses in D'+n+': '+(VKH[n]||[1]).map(h=>{const s=(la+h-1)%12,k=LI[s];return'H'+h+' '+SG[s]+', lord '+PF[k]+' in '+pd(k)+', occupants '+(oc(s).join(', ')||'none')}).join('; ')+'\n';
+o+=S.tu?'Birth time is approximate: the lagna and houses of this varga are unreliable; use planet signs and dignity only.\n':'Birth-time sensitivity: lagna sign changes if the time is '+T(X.a[0])+' min earlier or '+T(X.a[1])+' min later; a planet changes sign at '+T(X.p[0])+' min earlier or '+T(X.p[1])+' min later.\n';
+return o}
+function c17Varga(sh){
+const D=vdata(),L=S.lon,vg=L.map((l,i)=>D.vt[i]?PF[i]:'').filter(Boolean),ord=D.vm.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]),
+nb=L.map((l,i)=>{const a=SVN.filter((n,j)=>D.nbd[i][j]).map(n=>'D'+n);return a.length?PF[i]+' '+a.join(' '):''}).filter(Boolean),deep=isFull()||$('ml').value=='d';
+let o='Vargas computed: '+SVN.map(n=>'D'+n).join(', ')+'.\nVargottama (same sign in D1 and D9): planets '+(vg.join(', ')||'none')+'; Lagna '+(D.lv?'YES':'no')+'\n';
+o+='Of the 16 vargas, number with own-or-exalted / friend-or-better / enemy-or-worse sign: '+[0,1,2,3,4,5,6].map(i=>PF[i]+' '+D.own[i]+'/'+D.fr[i]+'/'+D.wk[i]).join(', ')+'\n';
+o+='Vimshopaka Bala (16 vargas, BPHS Shodashavarga weights, sum 20, ranking only), strongest first: '+ord.map(x=>PF[x[1]]+' '+x[0].toFixed(1)).join(', ')+'\n';
+o+='Atmakaraka (Jaimini 7-planet scheme, highest degree in its sign): '+PF[D.ak]+' '+dm(L[D.ak]%30)+'; Karakamsa (its Navamsa sign): '+SG[D.rows[D.ak][5]]+'\n';
+o+='Placements within the assumed calculation-error margin of a varga boundary (uncertain): '+(nb.join('; ')||'none')+'\n';
+if(sh)return o+'\n';
+if(deep)o+='All 16 vargas by planet. Cell = Dn:sign/house from that varga lagna/dignity (Ex exalted, Ow own, GF great friend, Fr friend, Ne neutral, En enemy, GE great enemy, Db debilitated; none for nodes):\n- Lagna: '+SVN.map((n,j)=>'D'+n+':'+SG[D.lag[j]].slice(0,3)).join(' ')+'\n'+L.map((l,i)=>'- '+PF[i]+': '+SVN.map((n,j)=>'D'+n+':'+SG[D.rows[i][j]].slice(0,3)+'/'+((D.rows[i][j]-D.lag[j]+12)%12+1)+(dc2(D.dg[i][j])?'/'+dc2(D.dg[i][j]):'')).join(' ')).join('\n')+'\n';
+o+='Detailed vargas for this topic:\n';
+const ns=[9].concat(tkV().filter(n=>n!=9));if(deep&&ns.indexOf(10)<0)ns.push(10);
+ns.forEach(n=>{o+=c17vblk(n)});return o+'\n'}
+function c17Trans(sh){
+if(!S.t7)S.t7=tdata();const T=S.t7,f=iso,hh=x=>(x-T.as+12)%12+1,mm=x=>(x-T.ms+12)%12+1,hk=tkH(),ev=[],bk=e=>e.to==(e.f+1)%12?'':' (retrograde re-entry)';
+[[4,T.J],[6,T.Sa],[7,T.Ra]].forEach(a=>{const p=a[0];a[1].ev.forEach(e=>ev.push([e.t,f(e.t)+' '+PF[p]+' enters '+SG[e.to]+bk(e)+(p==7?' (Ketu enters '+SG[(e.to+6)%12]+')':'')+': H'+hh(e.to)+', M'+mm(e.to)]));
+a[1].stn.forEach(x=>ev.push([x.t,f(x.t)+' '+PF[p]+' stations '+(x.r?'retrograde':'direct')+' at '+SG[x.s]+' '+dm(x.l)+' (H'+hh(x.s)+')']))});
+const LB={11:'Sade Sati begins (12th from Moon)',0:'Sade Sati peak (over Moon)',1:'Sade Sati setting phase (2nd from Moon)',2:'Sade Sati ends (3rd from Moon)',3:'Shani Dhaiya begins (4th from Moon)',4:'Dhaiya ends',7:'Shani Dhaiya begins (8th from Moon)',8:'Dhaiya ends'},
+sa=T.W.ev.filter(e=>LB[(e.to-T.ms+12)%12]).map(e=>f(e.t)+' '+(bk(e)?'moves back into '+SG[e.to]+' (retrograde re-entry; goes forward again later)':'enters '+SG[e.to]+': '+LB[(e.to-T.ms+12)%12])),n=T.iv[0];
+let o='Sidereal Lahiri; next 24 months from today. Sign changes and stations:\n'+(ev.sort((a,b)=>a[0]-b[0]).map(x=>'- '+x[1]).join('\n')||'- none')+
+'\nDouble transit rule: Jupiter (itself, 5th, 7th, 9th) and Saturn (itself, 3rd, 7th, 10th) both influence the house. Now: Jupiter H'+hh(n.js)+', Saturn H'+hh(n.ss)+'; double-transit houses now: '+(n.d.map(h=>'H'+h).join(', ')||'none')+
+'\nDouble-transit windows for key houses:\n'+hk.map(h=>'- H'+h+': '+dwin(h)).join('\n')+'\n';
+o+='Saturn from the natal Moon ('+SG[T.ms]+'), 3 years back to 30 years ahead:\n'+(sa.map(x=>'- '+x).join('\n')||'- none in range')+'\n';
+return o+'Limits: dates come from the Keplerian engine (Jupiter and Saturn about 1 day, mean Rahu about 2 days); double transit is a simplified timing filter and ignores kakshya and Ashtakavarga; windows show when conditions are met, not guaranteed events.\n\n'}
+function c17Today(){
+const as=sg30(S.asc),ms=sg30(S.lon[1]),fu=isFull(),Z=fu?sdata():null;
+return S.tr.map((l,i)=>{const s=sg30(l),q=fu&&i<7?kak(l):0;return'- '+PF[i]+(S.trt[i]?' (R)':'')+': '+SG[s]+' '+dm(l%30)+', H'+((s-as+12)%12+1)+', M'+((s-ms+12)%12+1)+(fu?' | '+nk(l)+' (lord '+nkl(l)+')'+(i<7?' | kakshya of '+(q==7?'the Lagna':PF[q])+', bindu '+(bnd(i,q,s,Z.src)?'YES':'NO')+', own bindus in this sign '+Z.bs(i,s)+'/8, SAV of this sign '+Z.sv(s):''):'')}).join('\n')+(fu?'\nKakshya: each sign has 8 kakshyas of 3°45\'; a transit planet gives its best results when the kakshya lord gave a bindu to its Bhinnashtakavarga in that sign.':'')+'\n\n'}
+function c17Full(){
+const Z=sdata(),L=S.lon,as=sg30(S.asc),P=prast(Z.src,as),ck=[0,1,2,3,4,5,6].sort((a,b)=>L[b]%30-L[a]%30),ord=Z.rank.map((r,i)=>[r,i]).sort((a,b)=>a[0]-b[0]),f=x=>x.toFixed(1),D=dasInfo(S.birth,S.lon[1],S.now);
+let o='Strength in virupas, max 240 (simplified, NOT Shadbala: Uchcha + Dig + Naisargika + Kendra = total), strongest first: '+ord.map(x=>{const b=Z.sb[x[1]];return PF[x[1]]+' '+f(b.u)+'+'+f(b.d)+'+'+f(b.n)+'+'+b.k+'='+f(b.t)}).join('; ')+'\n';
+o+='Vimshopaka Bala (Shadvarga D1,D2,D3,D9,D12,D30; max 20): '+Z.vm.map((v,i)=>PF[i]+' '+f(v)).join(', ')+'\n';
+o+='Natal Bhinnashtakavarga bindus of each planet in its own sign: '+[0,1,2,3,4,5,6].map(p=>PF[p]+' '+Z.bs(p,sg30(L[p]))+'/8').join(', ')+'\n';
+o+='Chara karakas (Jaimini, 7-planet scheme by degree within the sign, highest first): '+ck.map((p,i)=>CK[i]+' '+PF[p]+' '+dm(L[p]%30)).join(', ')+'\n';
+o+='Prastarashtakavarga (for each planet: house from Lagna[contributors that gave a bindu; Su Mo Ma Me Ju Ve Sa, La = Lagna]; the count equals the BAV value of that house):\n'+P.map((r,p)=>'- '+PF[p]+': '+r.map((c,h)=>(h+1)+'['+c.map(q=>CL[q]).join('.')+']').join(' ')).join('\n')+'\n';
+if(D.md&&D.nm)o+=D.mds.slice(D.mds.indexOf(D.md)+1,D.mds.indexOf(D.md)+3).map(m=>'Antardashas in the next Mahadasha '+DL[m.l]+' ('+ar2(m)+'): '+dlev(m.l,m.s,m.e-m.s).map(x=>DL[x.l]+' '+ar2(x)).join('; ')).join('\n')+'\n';
+return o+'\n'}
+function c17(){
+const cat=CAT[$('cat').value],tech=$('ans').value=='tech',L=S.lon,A=S.asc,as=Math.floor(A/30),sh=!isFull()&&$('ml').value=='s',
+fd=(q=>q.getFullYear()+'-'+String(q.getMonth()+1).padStart(2,'0')+'-'+String(q.getDate()).padStart(2,'0'))(new Date(S.now)),
+pre=/^\d/.test(S.sr[0])&&S.tm<S.sr[0].slice(0,5),dd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][(new Date(S.y,S.m-1,S.d).getDay()+(pre?6:0))%7],df2=N(L[1]-L[0]),ti=Math.floor(df2/12),kr=Math.floor(df2/6),
+tn=ti==14?'Purnima':ti==29?'Amavasya':TT[ti%15],kn=kr==0?'Kimstughna':kr==57?'Shakuni':kr==58?'Chatushpada':kr==59?'Naga':KM[(kr-1)%7];
+let o=c17Head(tech)+c17Question(cat)+c17Legend()+'# CHART DATA\n\n';
+o+='== BIRTH DETAILS ==\nName: '+($('nm').value||'-')+($('gn').value?' | Gender: '+(GN[$('gn').value]||$('gn').value):'')+'\nBorn: '+S.y+'-'+String(S.m).padStart(2,'0')+'-'+String(S.d).padStart(2,'0')+' '+S.tm+' (UTC'+(S.tz>=0?'+':'')+S.tz+'), '+S.place+', latitude '+S.lat+', longitude '+S.glon+'\nToday: '+fd+'\n'+(S.tu?'Birth time is APPROXIMATE ('+TUL[S.tu]+'). WARNING: the accuracy of the ascendant, houses, Chalit, divisional charts and antardashas is reduced; do not rely on them heavily. Base the reading mainly on the Moon sign, Moon nakshatra and Mahadasha for general trends, and say clearly in the answer that the birth time is approximate.\n':'')+
+'Panchang: weekday (vara, changes at sunrise) '+dd+(pre?' (born before local sunrise, so the previous civil day\'s weekday applies)':'')+' | Tithi '+(ti<15?'Shukla':'Krishna')+' '+tn+' | Yoga '+YG[Math.floor(N(L[0]+L[1])/(360/27))]+' | Karana '+kn+' | Sunrise '+S.sr[0]+', Sunset '+S.sr[1]+' (local time)\n\n';
+o+='== PLANETS (D1 Rashi chart) ==\n'+c17Planets();
+o+='== DASHA (Vimshottari, exact dates; placed early so it is never cut off) ==\n'+c17Dasha(sh);
+o+='== HOUSES (D1, whole-sign; madhya = Chalit house centre) ==\n'+c17Houses();
+o+='== YOGAS AND DOSHAS (strict rule check on D1; "not found" means the rule is not met) ==\n'+c17Yogas();
+o+='== VARGA ANALYSIS (Shodashvarga) ==\n'+c17Varga(sh);
+const ttx=tText();nuRender();$('tt').innerHTML=ttx.split('\n').filter(Boolean).map(x=>'<div class="vk-n">'+x.replace(/</g,'&lt;')+'</div>').join('');$('mr').innerHTML=mText().split('\n').filter(Boolean).map(x=>'<div class="vk-n">'+x.replace(/</g,'&lt;')+'</div>').join('');
+o+='== TRANSIT TIMING (computed) ==\n'+c17Trans(sh);
+o+='== ASHTAKAVARGA (points in houses 1-12 counted from the ascendant; Bhinnashtakavarga BAV for Sun to Saturn with total in brackets, then Sarvashtakavarga SAV) ==\n'+S.av.txt+'\n\n';
+o+='== TRANSITS TODAY ('+fd+'; H from Lagna, M from natal Moon'+(isFull()?'; nakshatra and kakshya shown':'')+') ==\n'+c17Today();
+o+=mText()+nuText(tech);
+if(isFull())o+='== EXTRA CALCULATIONS (Full mode) ==\n'+c17Full();
+o+='# CHECK BEFORE ANSWERING (silently'+(tech?'':'; never mention this checklist or any astrological term')+')\nEvery key house (*), karaka (★) and listed sub-topic is covered; dates come only from the DASHA, TRANSIT TIMING or MATCHING blocks; strong and weak indications are kept apart; uncertainty is stated honestly (approximate birth time, simplified rules).'+(tech?' After each conclusion, name in brackets the placement, dasha or transit it rests on.':'')+'\n';
+o+=tech?'FINAL REMINDER: Write the entire answer in Hindi (Devanagari script), including the astrological terms.':'FINAL REMINDER: Write the entire answer in simple Hindi (Devanagari script) and use no astrological terms.';
+return o}
+/*==END PART-17==*/
+function build(){if(!S)return;const o=c17(),ttx=tText();nuRender();$('tt').innerHTML=ttx.split('\n').filter(Boolean).map(x=>'<div class="vk-n">'+x.replace(/</g,'&lt;')+'</div>').join('');$('mr').innerHTML=mText().split('\n').filter(Boolean).map(x=>'<div class="vk-n">'+x.replace(/</g,'&lt;')+'</div>').join('');$('out').value=o;szUpd(o)}
+/* legacy Part 1-16 prompt layout, no longer called (kept so older parts stay intact) */
+function buildLegacy(){if(!S)return;const cat=CAT[$('cat').value],A=S.asc,as=Math.floor(A/30),L=S.lon,fd=(q=>q.getFullYear()+'-'+String(q.getMonth()+1).padStart(2,'0')+'-'+String(q.getDate()).padStart(2,'0'))(new Date(S.now)),tech=$('ans').value=='tech';
 const df=(m)=>{const c=cd(m);return c.p.map(p=>`- ${PF[p.n]}${p.r?' (retrograde)':''}: ${SG[p.s]}${p.d!=null?' '+dm(p.d):''}, house ${hs(c,p)}`).join('\n')};
 const pre=/^\d/.test(S.sr[0])&&S.tm<S.sr[0].slice(0,5),dd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][(new Date(S.y,S.m-1,S.d).getDay()+(pre?6:0))%7],df2=N(L[1]-L[0]),ti=Math.floor(df2/12),kr=Math.floor(df2/6);
 const tn=ti==14?'Purnima':ti==29?'Amavasya':TT[ti%15],kn=kr==0?'Kimstughna':kr==57?'Shakuni':kr==58?'Chatushpada':kr==59?'Naga':KM[(kr-1)%7];
@@ -945,6 +1092,20 @@ t('Recipe union takes the most important houses of each sub-topic first (round-r
 {const sv=S;try{const jd=2451545,a=asc(jd,28.6,77.2);S={y:2000,m:1,d:1,tm:'12:00',place:'T',jd,lat:28.6,glon:77.2,lon:pos(jd),asc:a,rt:retro(jd),tr:pos(jd+30),birth:Date.UTC(2000,0,1,12),now:Date.UTC(2026,0,1),tu:'',cu:cusps(a,mcL(jd,77.2))};S.av=avk();const x=acText();
 t('Answer Card: Lagna, dasha now with dates, focus houses, karakas and divisional charts present; no NaN/undefined/Infinity; under 3500 characters',!/NaN|undefined|Infinity/.test(x)&&/ANSWER CARD/.test(x)&&/Dasha now: /.test(x)&&/Focus houses: /.test(x)&&/Karakas: /.test(x)&&/Divisional charts/.test(x)&&x.length<3500)}finally{S=sv}}
 /*==END PART-16 SELFTEST==*/
+/*==PART-17 SELFTEST==*/
+{const sv=S;try{const jd=2451545,a=asc(jd,28.6,77.2);S={y:2000,m:1,d:1,tm:'12:00',tz:5.5,place:'Test',jd,lat:28.6,glon:77.2,lon:pos(jd),asc:a,rt:retro(jd),tr:pos(jd+30),trt:retro(jd+30),sr:['06:30:00','17:30:00'],birth:Date.UTC(2000,0,1,12),now:Date.UTC(2026,0,1),tu:'',cu:cusps(a,mcL(jd,77.2))};S.av=avk();
+const x=c17(),sec=(a,b)=>x.slice(x.indexOf(a),x.indexOf(b)).split('\n'),pls=sec('== PLANETS','== DASHA'),hos=sec('== HOUSES','== YOGAS');
+t('Compact report (Part 17): instructions, question, legend and every data block present; 9 planet lines and 12 house lines; no NaN/undefined/Infinity',!/NaN|undefined|Infinity/.test(x)&&/# INSTRUCTIONS/.test(x)&&/# QUESTION/.test(x)&&/# LEGEND/.test(x)&&/== PLANETS/.test(x)&&/== DASHA/.test(x)&&/== HOUSES/.test(x)&&/== YOGAS/.test(x)&&/== VARGA/.test(x)&&/== TRANSIT TIMING/.test(x)&&/== ASHTAKAVARGA/.test(x)&&/== TRANSITS TODAY/.test(x)&&/FINAL REMINDER/.test(x)&&pls.filter(l=>/^- (Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn|Rahu|Ketu)[★ \[:]/.test(l)).length==9&&hos.filter(l=>/^- H\d+\*? /.test(l)).length==12);
+const od=(dasha()+dashaPlus()).match(/\d{4}-\d{2}-\d{2}/g)||[],nd=c17Dasha(false);
+t('Compact report keeps every dasha date of the older prompt (Mahadasha, Antardasha, Pratyantar, Sookshma, upcoming, next Mahadasha)',od.length>40&&od.every(d=>nd.indexOf(d)>=0));
+const Y=yogas(S.lon,S.asc,S.rt,S.tr[6]),yt=c17Yogas();
+t('Compact report names every yoga and dosha checked (found or not found) and shows the rule text of each found one',Y.every(y=>yt.indexOf(y.n.replace(/ yoga \(Pancha Mahapurusha\)$/,''))>=0)&&Y.filter(y=>y.f).every(y=>yt.indexOf(y.t)>=0));
+const tt=tText(),tn=c17Trans(false),td=(tt.match(/\d{4}-\d{2}-\d{2}/g)||[]);
+t('Compact report keeps every transit date of the older transit block (ingresses, stations, double-transit windows, Saturn from Moon)',td.length>10&&td.every(d=>tn.indexOf(d)>=0));
+const sav=S.av.sav,hx=c17Houses();
+t('Compact report: every house line carries its SAV value, lord and chalit centre; BAV rows are the same engine text',sav.every((v,i)=>hx.split('\n')[i].indexOf('SAV '+v)>=0&&/madhya/.test(hx.split('\n')[i])&&/lord /.test(hx.split('\n')[i]))&&x.indexOf(S.av.txt)>=0);
+t('Compact report is shorter than the older layout of the same chart (fewer than 3300 words in Standard mode)',x.trim().split(/\s+/).length<3300)}finally{S=sv}}
+/*==END PART-17 SELFTEST==*/
 /*==END PART-9 SELFTEST==*/
 return r}
 const ST=selfTest();ST.filter(x=>!x[1]).forEach(x=>console.warn('Self-test failed:',x[0]));
@@ -1042,6 +1203,17 @@ if(g('vk-res').hidden||!g('vk-out').value)return;
 g('vk-ready').hidden=true;
 copyNow(function(ok){box(ok)})});
 g('vk-cp').addEventListener('click',function(){box(true)});
+var UPMSG='I have attached a TXT file with my full birth chart (kundli) data and the instructions for you. Read the ENTIRE file carefully from the first line to the last, do not skip any section, follow its instructions exactly, and answer my question in Hindi.';
+function dn(m,ok){var e=g('vk-dn');e.textContent=m;e.style.color=ok?'':'#b3261e'}
+function p2(n){return(n<10?'0':'')+n}
+function cp2(v,cb){function fb(){var r=false,t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);try{t.select();t.setSelectionRange(0,v.length);r=document.execCommand('copy')}catch(e){}document.body.removeChild(t);cb(r)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){cb(true)},fb)}else fb()}
+function fname(){var n=(g('vk-nm').value||'').trim(),r;try{r=new RegExp('[^\\p{L}\\p{M}\\p{N}_-]+','gu')}catch(e){r=/[^A-Za-z0-9_-]+/g}
+n=n.replace(r,'_').replace(/^_+|_+$/g,'').slice(0,30)||'chart';var d=new Date();return'Kundli_'+n+'_'+d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'.txt'}
+g('vk-dlb').addEventListener('click',function(){if(window.vkFlush)window.vkFlush();var v=g('vk-out').value;if(!v){dn('Create your prompt first.',0);return}
+var fn=fname();try{var b=new Blob([v],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;a.style.display='none';document.body.appendChild(a);a.click();
+setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u)},1500);dn('Downloaded: '+fn+'. Upload it in your AI chat and send the short message with it. If nothing downloaded, use Option 1 (Copy prompt).',1)}catch(e){dn('Your browser did not allow the download. Please use Option 1 (Copy prompt).',0)}});
+g('vk-cm').addEventListener('click',function(){cp2(UPMSG,function(ok){dn(ok?'Short message copied. Paste it in the AI chat together with the uploaded file.':'Could not copy automatically. Message: '+UPMSG,ok)})});
 g('vk-ca').addEventListener('click',function(){copyNow(function(ok){box(ok)})});
 g('vk-rx').addEventListener('click',function(){g('vk-ready').hidden=true});
 document.querySelectorAll('#vk a.vk-ai').forEach(function(a){a.addEventListener('click',function(){copyNow(function(ok){box(ok)})})});
